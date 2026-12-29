@@ -56,6 +56,3 @@ What is known about the build is in [docs/GAME_BUILD.md](docs/GAME_BUILD.md).
 
 [MIT](LICENSE), for the code in this repository. Bruisers 2D Boxing and GameMaker belong to their owners, who have
 nothing to do with this project.
-
-
-test delete this immediately
