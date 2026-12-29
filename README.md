@@ -24,7 +24,7 @@ belongs to YoYo Games and comes with a GameMaker account.
 - [ ] Touch buttons that match the game and only show when they are needed
 - [ ] Touch in the menus
 - [ ] Gamepads and keyboards
-- [ ] The Undercard mods (a tool to add them is there, see below, but has not made a real modded copy yet)
+- [ ] The Undercard mods (a tool adds them to the game files, see below; not played on a phone yet)
 
 ## Check your copy
 
