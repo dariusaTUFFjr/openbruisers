@@ -1,0 +1,27 @@
+# Never commit game files
+data.win
+*.win
+*.droid
+*.ogg
+*.mp4
+*.exe
+*.dll
+*.sav
+game_data/
+
+# Never commit GameMaker's runner, which is not ours to share
+libyoyo.so
+*.so
+*.apk
+runner*.zip
+
+# Signing keys
+*.jks
+*.keystore
+
+# Python and Android build outputs
+__pycache__/
+*.pyc
+.gradle/
+build/
+local.properties
