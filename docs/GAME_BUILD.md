@@ -1,6 +1,6 @@
 # What is in the game build
 
-Read from v0.8 (build 27483139) without running it. Nothing here has been tried on a phone.
+Read from the files of v0.8 (build 27483139). The app built from them has been played on one phone.
 
 | | |
 | --- | --- |
@@ -15,17 +15,20 @@ Read from v0.8 (build 27483139) without running it. Nothing here has been tried 
   are 600 × 400 rooms seen through a camera.
 - So there is no wider view to switch on. On a wider phone, the picture has to stay 16:9 and unstretched in the
   middle. The space beside it is where touch buttons can go.
+- The pictures lie on sheets of 8192 × 8192 pixels. The engine's shaders ask for medium precision, which can be too
+  coarse for that and garbles letters. `build_app.py` asks for high precision.
 
 ## Input
 
 - The game uses the *Input* library, with keyboard and gamepad bindings: directions on the D-pad and stick,
-  and about eight buttons. A touch overlay could act as a gamepad.
+  and about eight buttons. The touch buttons act as a gamepad.
+- The game was compiled for Windows, so the library has no button numbers for Android. `AndroidHooks.csx` adds them.
 - The main menu (`oMenu`) moves an index with up and down and confirms with a button. No tap areas were found there,
   so tapping an entry directly needs extra work.
 
 ## Rooms
 
-These could tell the app which buttons to show. Sorted by their names only.
+Sorted by their names only. The touch buttons follow the prompts that the game draws, not the rooms.
 
 | Kind | Rooms |
 | --- | --- |

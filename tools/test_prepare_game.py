@@ -13,10 +13,15 @@ from test_inspect_build import make_game
 FAKE = """
 import shutil, sys
 from pathlib import Path
-_, load, data, s, script, o, out, f = sys.argv
-assert (load, s, o, f) == ("load", "-s", "-o", "-f")
+_, load, data, *scripts, o, out, f = sys.argv
+assert set(scripts[::2]) == {"-s"}
+scripts = scripts[1::2]
+script = scripts[0]
+assert Path(scripts[-1]).name == ("AndroidHooks.csx" if len(scripts) < 3 else "") and Path(scripts[-1]).is_file()
+assert (load, o, f) == ("load", "-o", "-f")
 if %(fail)r: sys.exit("no")
 shutil.copyfile(data, out)
+if len(scripts) == 1: sys.exit()
 loc = Path(data).parent / "loc" / "loc_terms.tsv"
 Path(str(loc) + ".bak").write_text(loc.read_text())
 loc.write_text(loc.read_text() + "credits " + Path(script).with_name("mods.txt").read_text())
@@ -69,7 +74,8 @@ class PrepareTest(unittest.TestCase):
         self.assertFalse(self.out.exists())
 
     def test_plain_copy_leaves_out_windows_files(self):
-        pg.prepare(self.game, self.out)
+        result = pg.prepare(self.game, self.out, cli=self.cli())
+        self.assertEqual(([], []), (result["mods"], result["warnings"]))
         self.assertEqual(self.before[self.game / "data.win"], (self.out / "data.win").read_bytes())
         self.assertTrue((self.out / "a.ogg").is_file())
         self.assertFalse((self.out / "game.exe").exists())
@@ -90,7 +96,7 @@ class PrepareTest(unittest.TestCase):
     def test_refusals(self):
         self.fails("league needs core", self.pack(), self.cli(), ["core"])
         self.fails("not in this mod zip", self.pack(), self.cli(), ["nope"])
-        self.fails("--cli", self.pack())
+        self.fails("no UndertaleModCli", self.pack())
         self.fails("patching failed", self.pack(), self.cli(fail=True))
         self.fails("not the clean version", self.pack(build="0" * 16), self.cli())
         self.fails("unsafe", self.pack(extra="../evil.txt"), self.cli())
@@ -98,13 +104,13 @@ class PrepareTest(unittest.TestCase):
     def test_full_disk(self):
         usage = namedtuple("usage", "total used free")(1, 1, 1)
         with mock.patch.object(pg.shutil, "disk_usage", return_value=usage):
-            self.fails("not enough disk space")
+            self.fails("not enough disk space", None, self.cli())
 
     def test_existing_or_inner_folder(self):
         with self.assertRaisesRegex(pg.PrepareError, "already exists"):
-            pg.prepare(self.game, self.dir)
+            pg.prepare(self.game, self.dir, cli=self.cli())
         with self.assertRaisesRegex(pg.PrepareError, "inside the game"):
-            pg.prepare(self.game, self.game / "new")
+            pg.prepare(self.game, self.game / "new", cli=self.cli())
 
 
 if __name__ == "__main__":
