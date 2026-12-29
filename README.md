@@ -3,8 +3,8 @@
 **An unofficial project to run Bruisers 2D Boxing on Android, from your own copy of the game.**
 
 > [!WARNING]
-> **Not playable yet.** There is no app to install. So far this repository has a tool that checks your copy of the
-> game, and notes on how the game is built.
+> **Not playable yet.** There is no app to install. So far this repository has tools that check and prepare your
+> copy of the game, and notes on how the game is built.
 
 ## How it will work
 
@@ -24,7 +24,7 @@ belongs to YoYo Games and comes with a GameMaker account.
 - [ ] Touch buttons that match the game and only show when they are needed
 - [ ] Touch in the menus
 - [ ] Gamepads and keyboards
-- [ ] The Undercard mod
+- [ ] The Undercard mods (a tool to add them is there, see below, but has not made a real modded copy yet)
 
 ## Check your copy
 
@@ -33,6 +33,22 @@ You need Python 3.
 ```
 python tools/inspect_build.py "path/to/the game folder"
 ```
+
+## Add The Undercard
+
+[The Undercard](https://bruisersmod.co.uk) is a mod pack by Hardwater. It changes the game's `data.win`, so it is added
+on a PC before the game goes to the phone. You need its zip, and `UndertaleModCli` from
+[UndertaleModTool 0.9.2.0](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.9.2.0). Neither is part
+of this repository.
+
+```
+python tools/prepare_game.py "path/to/the game folder" "path/to/a new folder" --mods BruisersMods.zip --cli path/to/UndertaleModCli.exe
+```
+
+- Your game folder is only read. It must be the clean game, without mods, in the version the mods are made for.
+- It takes about 1.4 GB of free disk space while it works.
+- `--without online_test` leaves a mod out. Without `--mods` and `--cli` you get the plain game.
+- The tool runs the script inside the zip, so only use a zip from the mod's own author.
 
 What is known about the build is in [docs/GAME_BUILD.md](docs/GAME_BUILD.md).
 
