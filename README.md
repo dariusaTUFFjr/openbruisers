@@ -99,6 +99,8 @@ one, and uninstalling the old one deletes your saves.
 
 ## Planned
 
+The longer list, with what is planned for our own mod, is in [PLANS.md](PLANS.md).
+
 - [ ] A launcher in the style of [OpenBros](https://github.com/dariusaTUFFjr/openbros) and
       [OpenWSE2](https://github.com/dariusaTUFFjr/openwse2): import, saves with backups, options, update notices
 - [ ] Tests on more phones, and with gamepads
